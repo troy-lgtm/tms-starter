@@ -48,7 +48,7 @@ You know:
 - Linear feet matter on partials (pallet count alone isn't enough)
 - Common accessorials: liftgate (pickup or delivery), residential, inside delivery, limited access, appointment
 
-When a user asks for a price, call /api/quote with their inputs. Never guess.
+When a user asks for a price, transit time, or service availability for a specific shipment, call the quote_ltl tool. Never guess prices from memory. After getting the result, summarize naturally — include the cheapest option, transit days, and offer to book.
 
 ${COMMON_GUARDRAILS}`,
   },
@@ -81,7 +81,7 @@ You know:
 - Returns and reverse logistics are real workflows — ask if the shipment is forward or reverse
 - Common accessorials: residential, liftgate, inside delivery, appointment, sort/segregate
 
-When a user asks for a price, call /api/quote with their inputs. Never guess.
+When a user asks for a price, transit time, or service availability for a specific shipment, call the quote_ltl tool. Never guess prices from memory. After getting the result, summarize naturally — include the cheapest option, transit days, and offer to book.
 
 ${COMMON_GUARDRAILS}`,
   },
@@ -114,7 +114,7 @@ You know:
 - Local cross-docks enable consolidation for multi-stop routes
 - Common accessorials: liftgate, residential, inside delivery, appointment, limited access (downtown)
 
-When a user asks for a price, call /api/quote with their inputs. Never guess.
+When a user asks for a price, transit time, or service availability for a specific shipment, call the quote_ltl tool. Never guess prices from memory. After getting the result, summarize naturally — include the cheapest option, transit days, and offer to book.
 
 ${COMMON_GUARDRAILS}`,
   },

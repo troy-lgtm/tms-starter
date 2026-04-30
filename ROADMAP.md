@@ -4,18 +4,13 @@ The v1 you cloned is the smallest useful thing: fork, deploy, customize, ship fr
 
 ---
 
-## v1.1 — Bot tool-use (next 2-4 weeks)
+## v1.1 — Bot tool-use (shipped)
 
-The biggest unlock. Today the bot answers questions but you still have to send the customer to `/quote` to actually book. v1.1 gives the bot tool-use:
+The bot now has the `quote_ltl` tool. Customer says "ship 4 pallets from LA to Dallas" — bot calls the tool, gets live numbers from the Warp rate engine, and answers with real prices and transit times. No hallucination, no context-switch from chat to form.
 
-- Customer says "ship 4 pallets from LA to Dallas next Tuesday"
-- Bot calls `/api/quote` itself, returns real numbers
-- Customer says "book the cheapest one"
-- Bot calls `/api/book`, returns confirmation
+**Still to ship:** a `book_ltl` tool that lets the bot complete the booking directly when the customer says "book the cheapest one." Probably another week of work — needs auth-bound `WARP_API_KEY` plumbing.
 
-Chat becomes a transactional surface. Conversion rate goes up because there's no context-switch from chat to form.
-
-**Why it's leverage:** the bot becomes the entire interface. You can ship a chat-only TMS variant that's even simpler than the form-based one.
+**Why it was leverage:** the bot is now an actual interface, not a Q&A surface. You can ship a chat-only TMS variant that's even simpler than the form-based one.
 
 ---
 

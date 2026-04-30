@@ -69,8 +69,8 @@ After you've deployed `tms-starter`, here's everything you can change. Roughly o
 **Change the model**
 - [app/api/bot/route.ts](app/api/bot/route.ts) uses `claude-opus-4-7` by default. Swap to `claude-sonnet-4-6` for faster/cheaper, or `claude-haiku-4-5-20251001` for fastest.
 
-**Let the bot actually book shipments**
-- Add tool use so the bot can call your `/api/quote` endpoint and return live numbers. See the Anthropic SDK tool-use docs. This turns chat into a transactional surface.
+**Bot already calls `quote_ltl` for live rates** (shipped in v1.1)
+- The bot has tool-use enabled by default. When a user asks for pricing, transit, or service availability for a specific lane, the bot calls `quoteLtl()` and returns real network rates. See [app/api/bot/route.ts](app/api/bot/route.ts) — the `QUOTE_TOOL` schema and `executeTool()` function are where you'd add more tools (e.g., `book_ltl`, `track_shipment`).
 
 **Cluster-specific knowledge base (RAG)**
 - Add a vector store (Pinecone, pgvector, Supabase Vector). Index your shipping FAQs, lane documentation, accessorial pricing. Look up relevant chunks before each bot call.

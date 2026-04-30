@@ -3,7 +3,37 @@
 import { useState } from 'react';
 import { CLUSTERS, type ClusterId } from '@/lib/clusters';
 
-type ChatMessage = { role: 'user' | 'assistant'; content: string };
+function ToolCallPill({ event }: { event: ToolEvent }) {
+  const result = event.result as { cheapest?: { total: number; transitDays: number }; optionCount?: number; bookingUrl?: string; note?: string; error?: string };
+  const summary = result?.error
+    ? `Quote API error: ${result.error}`
+    : result?.note
+      ? result.note
+      : result?.cheapest
+        ? `${result.optionCount} options, cheapest $${result.cheapest.total.toFixed(2)}${result.cheapest.transitDays ? `, ${result.cheapest.transitDays}d transit` : ''}`
+        : 'Quoted';
+  return (
+    <div className="text-xs text-neutral-400 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--muted)] inline-flex items-center gap-2">
+      <span className="text-[var(--accent)]">→</span>
+      <span>Called <code className="text-neutral-300">{event.name}</code></span>
+      <span className="text-neutral-500">·</span>
+      <span>{summary}</span>
+    </div>
+  );
+}
+
+type ChatMessage = {
+  role: 'user' | 'assistant';
+  content: string;
+  toolEvents?: ToolEvent[];
+};
+
+type ToolEvent = {
+  type: 'tool_use';
+  name: string;
+  input: Record<string, unknown>;
+  result: unknown;
+};
 
 const ENABLED: ClusterId[] = ['cross_country_ltl', 'ecommerce', 'local_ltl'];
 
@@ -33,7 +63,7 @@ export default function BotPage() {
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || 'Bot request failed');
-      setMessages([...next, { role: 'assistant', content: json.reply }]);
+      setMessages([...next, { role: 'assistant', content: json.reply, toolEvents: json.toolEvents }]);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Bot request failed');
     } finally {
@@ -101,15 +131,23 @@ export default function BotPage() {
             </div>
           )}
           {messages.map((m, i) => (
-            <div
-              key={i}
-              className={`max-w-[80%] px-4 py-3 rounded-lg ${
-                m.role === 'user'
-                  ? 'ml-auto bg-[var(--accent)] text-black'
-                  : 'mr-auto bg-[var(--muted)] border border-[var(--border)]'
-              }`}
-            >
-              <div className="text-sm whitespace-pre-wrap">{m.content}</div>
+            <div key={i} className={m.role === 'user' ? 'ml-auto max-w-[80%]' : 'mr-auto max-w-[80%]'}>
+              {m.toolEvents && m.toolEvents.length > 0 && (
+                <div className="mb-2 space-y-1">
+                  {m.toolEvents.map((ev, j) => (
+                    <ToolCallPill key={j} event={ev} />
+                  ))}
+                </div>
+              )}
+              <div
+                className={`px-4 py-3 rounded-lg ${
+                  m.role === 'user'
+                    ? 'bg-[var(--accent)] text-black'
+                    : 'bg-[var(--muted)] border border-[var(--border)]'
+                }`}
+              >
+                <div className="text-sm whitespace-pre-wrap">{m.content}</div>
+              </div>
             </div>
           ))}
           {loading && <div className="text-sm text-neutral-500">Thinking…</div>}

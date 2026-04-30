@@ -68,7 +68,7 @@ Anyone can copy a Next.js app. The defensibility is the **clusters** — domain-
 - **`ecommerce`** — DTC brands, marketplace sellers, FC-to-retail-DC, residential delivery. Knows pick-pack timing, retailer routing guides, returns workflows.
 - **`local_ltl`** — regional and metro freight on Warp's box-truck and cargo-van network. Knows same-day cutoffs, downtown access constraints, cargo-van weight limits.
 
-Your customers ask questions. The bot answers with real domain knowledge and calls the live Warp rate API for any actual price. No hallucination, no "I'll have to check with our team."
+Your customers ask questions. The bot answers with real domain knowledge and **calls the Warp rate API directly via tool-use** — when someone asks "how much for 4 pallets from LA to Dallas?", the bot pulls a live quote and replies with real numbers, transit times, and a booking link. No hallucination, no "I'll have to check with our team."
 
 ---
 
