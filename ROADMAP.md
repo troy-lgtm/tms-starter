@@ -102,4 +102,4 @@ Things we'll try if traffic justifies them:
 
 ## Want to influence the roadmap?
 
-Open an issue at [github.com/wearewarp/tms-starter/issues](https://github.com/wearewarp/tms-starter/issues) or drop a feature request labeled `proposal`. We weight by signal — actual forkers running real shipments get priority.
+Open an issue at [github.com/troy-lgtm/tms-starter/issues](https://github.com/troy-lgtm/tms-starter/issues) or drop a feature request labeled `proposal`. We weight by signal — actual forkers running real shipments get priority.

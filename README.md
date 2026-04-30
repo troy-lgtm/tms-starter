@@ -23,7 +23,7 @@ If you don't know what a TMS is: it's the software a freight broker uses to quot
 
 ## Deploy in 5 minutes
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/wearewarp/tms-starter)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/troy-lgtm/tms-starter)
 
 That button forks this repo, deploys it on Vercel, and prompts you for environment variables. You can also clone it locally first and run `npm install && npm run dev` to play with it before going live.
 
@@ -99,7 +99,7 @@ Out of scope for the Warp network: hazmat, flatbed, oversized/open-deck. Route t
 ## Local development
 
 ```bash
-git clone https://github.com/wearewarp/tms-starter
+git clone https://github.com/troy-lgtm/tms-starter
 cd tms-starter
 cp .env.example .env.local
 # fill in keys (optional for quoting)
@@ -121,4 +121,4 @@ See [ROADMAP.md](ROADMAP.md) for what's coming after v1: bot tool-use (transacti
 
 MIT. Do whatever you want with it.
 
-Issues and PRs welcome at [github.com/wearewarp/tms-starter](https://github.com/wearewarp/tms-starter).
+Issues and PRs welcome at [github.com/troy-lgtm/tms-starter](https://github.com/troy-lgtm/tms-starter).
